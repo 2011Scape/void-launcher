@@ -11,6 +11,8 @@ use crate::version::Channel;
 
 /// The 2011Scape world the client connects to by default.
 pub const OFFICIAL_HOST: &str = "play.2011.rs";
+/// The 2011Scape test world.
+pub const TESTING_HOST: &str = "testing.2011.rs";
 pub const LOCAL_HOST: &str = "localhost";
 /// The port a Void server listens on.
 pub const DEFAULT_PORT: u16 = 43594;
@@ -25,6 +27,8 @@ pub enum Server {
     /// 2011Scape, `play.2011.rs`.
     #[default]
     Official,
+    /// The 2011Scape test world, `testing.2011.rs`.
+    Testing,
     /// A Void server on this computer.
     Local,
     Custom {
@@ -37,6 +41,7 @@ impl Server {
     pub fn host(&self) -> &str {
         match self {
             Server::Official => OFFICIAL_HOST,
+            Server::Testing => TESTING_HOST,
             Server::Local => LOCAL_HOST,
             Server::Custom { host, .. } => host,
         }
@@ -526,6 +531,9 @@ mod tests {
         assert_eq!(s.keys_file(), None);
         assert_eq!(Server::Local.host(), "localhost");
         assert_eq!(Server::Local.port(), DEFAULT_PORT);
+        let testing: Settings = serde_json::from_str(r#"{"server":{"kind":"testing"},"custom_keys":"/k"}"#).unwrap();
+        assert_eq!((testing.server.host(), testing.server.port()), ("testing.2011.rs", DEFAULT_PORT));
+        assert_eq!(testing.keys_file(), None);
     }
 
     #[test]
