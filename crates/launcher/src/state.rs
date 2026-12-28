@@ -169,16 +169,18 @@ impl Notice {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ServerKind {
     Official,
+    Testing,
     Local,
     Custom,
 }
 
 impl ServerKind {
-    pub const ALL: [ServerKind; 3] = [ServerKind::Official, ServerKind::Local, ServerKind::Custom];
+    pub const ALL: [ServerKind; 4] = [ServerKind::Official, ServerKind::Testing, ServerKind::Local, ServerKind::Custom];
 
     pub fn of(server: &Server) -> Self {
         match server {
             Server::Official => ServerKind::Official,
+            Server::Testing => ServerKind::Testing,
             Server::Local => ServerKind::Local,
             Server::Custom { .. } => ServerKind::Custom,
         }
@@ -189,6 +191,7 @@ impl std::fmt::Display for ServerKind {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             ServerKind::Official => write!(f, "2011Scape  ·  {}", launcher_core::settings::OFFICIAL_HOST),
+            ServerKind::Testing => write!(f, "2011Scape Testing  ·  {}", launcher_core::settings::TESTING_HOST),
             ServerKind::Local => write!(f, "Local  ·  {}", launcher_core::settings::LOCAL_HOST),
             ServerKind::Custom => write!(f, "Custom server…"),
         }

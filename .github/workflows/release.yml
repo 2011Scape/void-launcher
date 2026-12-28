@@ -55,7 +55,7 @@ jobs:
           - target: windows-x86_64
             os: windows-latest
           - target: macos-universal
-            os: macos-14
+            os: macos-15
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

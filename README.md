@@ -29,8 +29,8 @@ suitable Java is available, and starts the game with the options you choose.
 
 ## What it does
 
-- **Play** on the world you pick: 2011Scape (`play.2011.rs`), a Void server on this computer
-  (`localhost`), or a custom host and port. A custom server can have its own keys: point the
+- **Play** on the world you pick: 2011Scape (`play.2011.rs`), its test world (`testing.2011.rs`), a Void
+  server on this computer (`localhost`), or a custom host and port. A custom server can have its own keys: point the
   launcher at its `game.properties` and it is passed to the client with `--keys`.
 - **Renderer:** the client's own choice, 634HD (OpenGL 3.3), OpenGL, or Safe mode.
 - **Game, Graphics, Developer** settings cover the client's switches: shift-drop, wider zoom, render

@@ -296,6 +296,7 @@ impl App {
                 self.form.server_error = None;
                 self.settings.server = match kind {
                     ServerKind::Official => Server::Official,
+                    ServerKind::Testing => Server::Testing,
                     ServerKind::Local => Server::Local,
                     ServerKind::Custom => Server::Custom { host: self.settings.custom_host.clone(), port: self.settings.custom_port },
                 };

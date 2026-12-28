@@ -14,7 +14,7 @@ https://greghib.github.io/void/ (iced GUI over a UI-free core crate).
   the only file that knows both iced and core, `theme/` the Void tokens (`mod.rs`) and style functions,
   `view/` the screens.
 - `ci/*.sh` + `.github/workflows/{check,release}.yml` — native runners (ubuntu-22.04, windows-latest,
-  macos-14). `ci/lib.sh` derives VERSION/CHANNEL from `GITHUB_REF`; `ci/make-dist.sh` writes the
+  macos-15). `ci/lib.sh` derives VERSION/CHANNEL from `GITHUB_REF`; `ci/make-dist.sh` writes the
   `manifest.json` the updater reads.
 
 ## Contracts that must not drift
